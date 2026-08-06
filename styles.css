@@ -181,7 +181,11 @@ body::before{
 .tile--identity{justify-content:flex-start}
 .identity__main{
   flex:1;min-height:0;
-  display:flex;flex-direction:column;justify-content:center;
+  display:flex;flex-direction:column;
+  /* `safe` keeps content from overflowing upward past the label when it
+     is taller than the tile; falls back to plain centring where unsupported */
+  justify-content:center;
+  justify-content:safe center;
   gap:clamp(10px,2.2vh,26px);
 }
 .identity__head,.identity__body{flex:none}
@@ -377,13 +381,26 @@ body::before{
 /* ═══════════ mobile ═══════════ */
 @media (max-width:900px){
   :root{
-    --pad:10px;
-    --gap:6px;
+    --pad:9px;
+    --gap:5px;
     --tile-pad:clamp(8px,1.15vh,13px);
   }
 
-  /* safety valve: if a very small screen still can't fit, allow scroll */
-  .shell{overflow-y:auto;overscroll-behavior:contain}
+  /* On phones the shell is content-sized with a 100dvh floor. Tiles are
+     never squeezed below their content, so text can't be cut off — if the
+     copy grows past one screen the page scrolls a little instead. */
+  .shell{height:auto;min-height:100dvh;overflow:visible}
+
+  /* deck takes exactly its content height; the bottom rail is pushed
+     down by the leftover space, so nothing is ever over-constrained */
+  .deck{flex:none}
+  .rail--bottom{margin-top:auto}
+  .tile{min-height:auto}
+  .tile:not(.tile--portrait){overflow:visible}
+  .tile--portrait{min-height:clamp(120px,17.2vh,168px)}
+
+  .identity__main{flex:0 0 auto;justify-content:flex-start}
+  .stats,.bars,.links{flex:0 0 auto}
 
   .rail__role,.rail__sep,.rail__sep--hide,.clock{display:none}
   .rail__name{font-size:13px}
@@ -392,7 +409,7 @@ body::before{
 
   .deck{
     grid-template-columns:1fr 1fr;
-    grid-template-rows:auto minmax(132px,1fr) auto auto;
+    grid-template-rows:auto auto auto auto;
     grid-template-areas:
       "identity identity"
       "portrait stats"
@@ -434,7 +451,7 @@ body::before{
   /* reach me */
   .mailto{font-size:clamp(14px,2.05vh,17px);padding-bottom:6px}
   .mailto svg{width:14px;height:14px}
-  .links a{padding:clamp(3px,.8vh,8px) 0}
+  .links a{padding:clamp(2px,.62vh,7px) 0}
   .links b{font-size:clamp(11.5px,1.6vh,13px)}
   .links em{font-size:11px}
 
@@ -454,6 +471,9 @@ body::before{
 
 @media (hover:none){
   .cursor{display:none}
+  /* touch devices latch :hover after a tap — keep the corner ticks off */
+  .tile::before,.tile::after{display:none}
+  .tile:hover{border-color:var(--line)}
 }
 
 @media (prefers-reduced-motion:reduce){
