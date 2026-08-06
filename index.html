@@ -1,32 +1,154 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>under construction</title>
-    <style>
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f0f0f0;
-            align-content: center;
-            flex-direction: column;
-        }
-        h1 {
-            color: #333;
-        }
-        p {
-            margin-top: -15px;
-            color: #666;
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Josh Clark — Software Engineer &amp; Web Developer</title>
+<meta name="description" content="Josh Clark — Software Engineer and Web Developer. Crafting elegant digital experiences since the age of 5. CS major at Full Sail University." />
+<meta name="author" content="Josh Clark" />
+<meta name="theme-color" content="#ffffff" />
+<link rel="canonical" href="https://www.joshclark.xyz/" />
+
+<meta property="og:type" content="profile" />
+<meta property="og:url" content="https://www.joshclark.xyz/" />
+<meta property="og:title" content="Josh Clark — Software Engineer &amp; Web Developer" />
+<meta property="og:description" content="Crafting elegant digital experiences since the age of 5." />
+<meta property="og:image" content="https://www.joshclark.xyz/assets/portrait.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="preload" as="image" href="assets/portrait.jpg" />
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text y='.92em' x='50%25' text-anchor='middle' font-size='58' font-family='Helvetica,Arial' font-weight='600' fill='%23fff'>JC</text></svg>" />
+<link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-    <img src="https://cdn-icons-png.flaticon.com/512/564/564619.png" alt="Under Construction" width="150" height="150">
-    <h1>under construction</h1>
-    <p>check back soon!</p>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<div class="shell">
+
+  <!-- ══════════ top rail ══════════ -->
+  <header class="rail rail--top" data-in="1">
+    <div class="rail__group">
+      <span class="mark" aria-hidden="true">JC</span>
+      <h1 class="rail__name">Josh Clark</h1>
+      <span class="rail__sep" aria-hidden="true"></span>
+      <span class="rail__role">Software&nbsp;Engineer &amp; Web&nbsp;Developer</span>
+    </div>
+    <div class="rail__group rail__group--end">
+      <span class="status"><i aria-hidden="true"></i>Available for work</span>
+      <span class="rail__sep rail__sep--hide" aria-hidden="true"></span>
+      <time class="clock" id="clock" aria-label="Local time">--:--:--</time>
+    </div>
+  </header>
+
+  <!-- ══════════ the deck ══════════ -->
+  <main class="deck">
+
+    <!-- ── identity ── -->
+    <section class="tile tile--identity" data-in="2" aria-labelledby="whoami">
+      <span class="tile__idx" aria-hidden="true">I</span>
+
+      <p class="tile__label" id="whoami">Who</p>
+
+      <div class="identity__main">
+        <div class="identity__head">
+          <h2 class="bigname">
+            <span class="w"><span class="w__i">Josh</span></span>
+            <span class="w"><span class="w__i">Clark</span></span>
+          </h2>
+          <p class="bigrole">
+            Software Engineer <em>&amp;</em> Web Developer
+          </p>
+        </div>
+
+        <div class="identity__body">
+          <p class="tagline">Crafting elegant digital experiences <em>since the age of&nbsp;5.</em></p>
+          <p class="bio">
+            15 years old with 10 years of coding behind me. CS major at
+            <strong>Full Sail University</strong>, taking a Bachelor's and Master's over six years.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── portrait ── -->
+    <section class="tile tile--portrait" data-in="3" aria-label="Portrait">
+      <picture>
+        <source media="(max-width:900px)" srcset="assets/portrait-square.jpg" />
+        <img src="assets/portrait.jpg" alt="Josh Clark" width="720" height="900" />
+      </picture>
+      <div class="portrait__grain" aria-hidden="true"></div>
+      <span class="portrait__tag" aria-hidden="true">Est. 2011 · Coding since 2017</span>
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <defs><path id="ring" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0" /></defs>
+          <text><textPath href="#ring">JOSH CLARK · SOFTWARE ENGINEER · WEB DEVELOPER · </textPath></text>
+        </svg>
+        <span class="seal__core">✦</span>
+      </div>
+    </section>
+
+    <!-- ── numbers ── -->
+    <section class="tile tile--stats" data-in="4" aria-labelledby="numbers">
+      <span class="tile__idx" aria-hidden="true">II</span>
+      <p class="tile__label" id="numbers">Numbers</p>
+      <ul class="stats">
+        <li><span class="stats__n" data-count="10">0</span><span class="stats__k">Years coding</span></li>
+        <li><span class="stats__n" data-count="15" data-suffix="+">0</span><span class="stats__k">Projects shipped</span></li>
+        <li><span class="stats__n" data-count="7">0</span><span class="stats__k">Languages</span></li>
+        <li><span class="stats__n" data-count="2017">0</span><span class="stats__k">Since age 5</span></li>
+      </ul>
+    </section>
+
+    <!-- ── stack ── -->
+    <section class="tile tile--stack" data-in="5" aria-labelledby="stack">
+      <span class="tile__idx" aria-hidden="true">III</span>
+      <p class="tile__label" id="stack">Stack</p>
+      <ul class="bars">
+        <li style="--v:95"><b>HTML</b><i><s></s></i><u>95</u></li>
+        <li style="--v:90"><b>CSS</b><i><s></s></i><u>90</u></li>
+        <li style="--v:88"><b>JavaScript</b><i><s></s></i><u>88</u></li>
+        <li style="--v:85"><b>Python</b><i><s></s></i><u>85</u></li>
+        <li style="--v:78"><b>C#</b><i><s></s></i><u>78</u></li>
+        <li style="--v:75"><b>C++</b><i><s></s></i><u>75</u></li>
+        <li style="--v:45"><b>Lua</b><i><s></s></i><u>45</u></li>
+      </ul>
+    </section>
+
+    <!-- ── contact ── -->
+    <section class="tile tile--contact" data-in="6" aria-labelledby="reach">
+      <span class="tile__idx" aria-hidden="true">IV</span>
+      <p class="tile__label" id="reach">Reach me</p>
+      <a class="mailto" href="mailto:hello@joshclark.xyz">
+        <span>hello@joshclark.xyz</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <ul class="links">
+        <li><a href="https://github.com/joshclark-xyz" target="_blank" rel="noopener"><b>GitHub</b><em>@joshclark-xyz</em></a></li>
+        <li><a href="https://linkedin.com/in/wsgpolar" target="_blank" rel="noopener"><b>LinkedIn</b><em>in/wsgpolar</em></a></li>
+        <li><a href="https://wsgpolar.me" target="_blank" rel="noopener"><b>Previously</b><em>wsgpolar.me</em></a></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ══════════ bottom rail ══════════ -->
+  <footer class="rail rail--bottom" data-in="7">
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Python</span><i>✦</i><span>C#</span><i>✦</i><span>C++</span><i>✦</i><span>Lua</span><i>✦</i><span>Next.js</span><i>✦</i><span>Tailwind</span><i>✦</i>
+        <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Python</span><i>✦</i><span>C#</span><i>✦</i><span>C++</span><i>✦</i><span>Lua</span><i>✦</i><span>Next.js</span><i>✦</i><span>Tailwind</span><i>✦</i>
+      </div>
+    </div>
+    <span class="rail__copy">© <span id="year">2026</span> Josh Clark</span>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
