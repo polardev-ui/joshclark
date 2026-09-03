@@ -1,154 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Josh Clark — Software Engineer &amp; Web Developer</title>
-<meta name="description" content="Josh Clark — Software Engineer and Web Developer. Crafting dynamic digital experiences since the age of 5. Member of MENSA at age 9" />
-<meta name="author" content="Josh Clark" />
-<meta name="theme-color" content="#ffffff" />
-<link rel="canonical" href="https://www.joshclark.xyz/" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Josh Clark</title>
+<style>
+  :root {
+    --bg: #0b0d0f;
+    --fg: #e8ecef;
+    --dim: #6b7280;
+    --accent: #5aa9ff;
+    --line: #1f2428;
+  }
 
-<meta property="og:type" content="profile" />
-<meta property="og:url" content="https://www.joshclark.xyz/" />
-<meta property="og:title" content="Josh Clark — Software Engineer &amp; Web Developer" />
-<meta property="og:description" content="Crafting dynamic digital experiences since the age of 5." />
-<meta property="og:image" content="https://www.joshclark.xyz/assets/portrait.jpg" />
-<meta name="twitter:card" content="summary_large_image" />
+  * { margin: 0; padding: 0; box-sizing: border-box; }
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-<link rel="preload" as="image" href="assets/portrait.jpg" />
+  html, body {
+    height: 100%;
+    overflow: hidden;           /* no scrolling */
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
 
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23000'/><text y='.92em' x='50%25' text-anchor='middle' font-size='58' font-family='Helvetica,Arial' font-weight='600' fill='%23fff'>JC</text></svg>" />
-<link rel="stylesheet" href="styles.css" />
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+  }
+
+  main {
+    flex: 1;
+    width: 100%;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto;
+    animation: rise 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* thin decorative terminal prompt line */
+  .prompt {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.1rem;
+    letter-spacing: 0.35em;
+    color: var(--dim);
+    margin-bottom: 28px;
+    animation: fade 1s ease both;
+    animation-delay: 0.2s;
+  }
+  .prompt .dot { color: var(--accent); animation: blink 1.1s steps(1) infinite; }
+
+  /* huge, thick wordmark */
+  h1 {
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    background: linear-gradient(100deg, var(--fg) 30%, var(--accent) 130%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    user-select: none;
+  }
+
+  .tagline {
+    margin-top: 40px;
+    font-size: clamp(1rem, 2.6vw, 1.5rem);
+    font-weight: 300;
+    color: var(--dim);
+    letter-spacing: 0.02em;
+  }
+  .tagline strong { font-weight: 700; color: var(--fg); }
+
+  /* minimal bare action row */
+  .actions {
+    margin-top: 54px;
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fade 1s ease both;
+    animation-delay: 0.7s;
+  }
+  .actions a {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--fg);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    padding: 14px 26px;
+    border-radius: 10px;
+    transition: border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .actions a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  @keyframes blink { 50% { opacity: 0; } }
+  @keyframes rise  { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes fade  { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+  }
+
+  .footer {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    font-size: 0.85rem;
+    color: gray;
+    text-align: center;
+  }
+</style>
 </head>
 <body>
+  <main>
+    <h1>Josh Clark</h1>
 
-<div class="cursor" id="cursor" aria-hidden="true"></div>
+    <p class="tagline">
+      Software Engineer of <strong>10 years</strong>.
+    </p>
 
-<div class="shell">
-
-  <!-- ══════════ top rail ══════════ -->
-  <header class="rail rail--top" data-in="1">
-    <div class="rail__group">
-      <span class="mark" aria-hidden="true">JC</span>
-      <h1 class="rail__name">Josh Clark</h1>
-      <span class="rail__sep" aria-hidden="true"></span>
-      <span class="rail__role">Software&nbsp;Engineer &amp; Web&nbsp;Developer</span>
-    </div>
-    <div class="rail__group rail__group--end">
-      <span class="status"><i aria-hidden="true"></i>Available for work</span>
-      <span class="rail__sep rail__sep--hide" aria-hidden="true"></span>
-      <time class="clock" id="clock" aria-label="Local time">--:--:--</time>
-    </div>
-  </header>
-
-  <!-- ══════════ the deck ══════════ -->
-  <main class="deck">
-
-    <!-- ── identity ── -->
-    <section class="tile tile--identity" data-in="2" aria-labelledby="whoami">
-      <span class="tile__idx" aria-hidden="true">I</span>
-
-      <p class="tile__label" id="whoami">Who</p>
-
-      <div class="identity__main">
-        <div class="identity__head">
-          <h2 class="bigname">
-            <span class="w"><span class="w__i">Josh</span></span>
-            <span class="w"><span class="w__i">Clark</span></span>
-          </h2>
-          <p class="bigrole">
-            Software Engineer <em>&amp;</em> Web Developer
-          </p>
-        </div>
-
-        <div class="identity__body">
-          <p class="tagline">Crafting dynamic digital experiences <em>since the age of&nbsp;5.</em></p>
-          <p class="bio">
-            15 years old with 10 years of coding behind me. Accepted into
-            <strong>MENSA</strong> at 9 years of age. 
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── portrait ── -->
-    <section class="tile tile--portrait" data-in="3" aria-label="Portrait">
-      <picture>
-        <source media="(max-width:900px)" srcset="assets/portrait-square.jpg" />
-        <img src="assets/portrait.jpg" alt="Josh Clark" width="720" height="900" />
-      </picture>
-      <div class="portrait__grain" aria-hidden="true"></div>
-      <span class="portrait__tag" aria-hidden="true">Est. 2011 · Coding since 2017</span>
-      <div class="seal" aria-hidden="true">
-        <svg viewBox="0 0 100 100">
-          <defs><path id="ring" d="M50,50 m-35,0 a35,35 0 1,1 70,0 a35,35 0 1,1 -70,0" /></defs>
-          <text><textPath href="#ring">JOSH CLARK · SOFTWARE ENGINEER · WEB DEVELOPER · </textPath></text>
-        </svg>
-        <span class="seal__core">✦</span>
-      </div>
-    </section>
-
-    <!-- ── numbers ── -->
-    <section class="tile tile--stats" data-in="4" aria-labelledby="numbers">
-      <span class="tile__idx" aria-hidden="true">II</span>
-      <p class="tile__label" id="numbers">Numbers</p>
-      <ul class="stats">
-        <li><span class="stats__n" data-count="10">0</span><span class="stats__k">Years coding</span></li>
-        <li><span class="stats__n" data-count="15" data-suffix="+">0</span><span class="stats__k">Projects shipped</span></li>
-        <li><span class="stats__n" data-count="7">0</span><span class="stats__k">Coding Languages</span></li>
-        <li><span class="stats__n" data-count="2026">0</span><span class="stats__k">Director of AI at Genysis IQ</span></li>
-      </ul>
-    </section>
-
-    <!-- ── stack ── -->
-    <section class="tile tile--stack" data-in="5" aria-labelledby="stack">
-      <span class="tile__idx" aria-hidden="true">III</span>
-      <p class="tile__label" id="stack">Stack</p>
-      <ul class="bars">
-        <li style="--v:95"><b>HTML</b><i><s></s></i><u>95</u></li>
-        <li style="--v:90"><b>CSS</b><i><s></s></i><u>90</u></li>
-        <li style="--v:88"><b>JavaScript</b><i><s></s></i><u>88</u></li>
-        <li style="--v:85"><b>Python</b><i><s></s></i><u>85</u></li>
-        <li style="--v:78"><b>C#</b><i><s></s></i><u>78</u></li>
-        <li style="--v:75"><b>C++</b><i><s></s></i><u>75</u></li>
-        <li style="--v:45"><b>Lua</b><i><s></s></i><u>45</u></li>
-      </ul>
-    </section>
-
-    <!-- ── contact ── -->
-    <section class="tile tile--contact" data-in="6" aria-labelledby="reach">
-      <span class="tile__idx" aria-hidden="true">IV</span>
-      <p class="tile__label" id="reach">Reach me</p>
-      <a class="mailto" href="mailto:hello@joshclark.xyz">
-        <span>hello@joshclark.xyz</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-      </a>
-      <ul class="links">
-        <li><a href="https://github.com/joshclark-xyz" target="_blank" rel="noopener"><b>GitHub</b><em>@joshclark-xyz</em></a></li>
-        <li><a href="https://linkedin.com/in/joshclarkdev" target="_blank" rel="noopener"><b>LinkedIn</b><em>in/joshclarkdev</em></a></li>
-        <li><a href="https://wsgpolar.me" target="_blank" rel="noopener"><b>Previously</b><em>wsgpolar.me</em></a></li>
-      </ul>
-    </section>
-
+    <nav class="actions">
+      <a href="https://github.com/polardev-ui">github</a>
+      <a href="https://www.disband.dev">disband</a>
+      <a href="https://www.wsgpolar.me">other</a>
+    </nav>
   </main>
 
-  <!-- ══════════ bottom rail ══════════ -->
-  <footer class="rail rail--bottom" data-in="7">
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker__track">
-        <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Python</span><i>✦</i><span>C#</span><i>✦</i><span>C++</span><i>✦</i><span>Lua</span><i>✦</i><span>Next.js</span><i>✦</i><span>Tailwind</span><i>✦</i>
-        <span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Python</span><i>✦</i><span>C#</span><i>✦</i><span>C++</span><i>✦</i><span>Lua</span><i>✦</i><span>Next.js</span><i>✦</i><span>Tailwind</span><i>✦</i>
-      </div>
-    </div>
-    <span class="rail__copy">© <span id="year">2026</span> Josh Clark</span>
-  </footer>
+  <p class="footer">
+    used for api and other personal stuff like file depots
+  </p>
 
-</div>
-
-<script src="script.js"></script>
+  <script>
+    function copyBtn(id) {
+      var el = document.getElementById(id);
+      var orig = el.textContent;
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(el.dataset.cmd).then(function () {
+            el.textContent = 'copied';
+            setTimeout(function () { el.textContent = orig; }, 1200);
+          }).catch(function () {
+            var ta = document.createElement('textarea');
+            ta.value = el.dataset.cmd;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); el.textContent = 'copied'; }
+            catch (err) {}
+            document.body.removeChild(ta);
+            setTimeout(function () { el.textContent = orig; }, 1200);
+          });
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = el.dataset.cmd;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); el.textContent = 'copied'; }
+          catch (err) {}
+          document.body.removeChild(ta);
+          setTimeout(function () { el.textContent = orig; }, 1200);
+        }
+      });
+    }
+    copyBtn('install');
+    copyBtn('brew');
+  </script>
 </body>
 </html>
